@@ -1,0 +1,10 @@
+{
+  "name": "hermes-agent-quick-reference",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "wrangler pages deploy dist --project-name hermes-agent-quick-reference"
+  }
+}

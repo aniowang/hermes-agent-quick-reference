@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hermes Agent 快速指令中文手冊：CLI、斜線指令、快捷鍵與設定入口，附官方文件來源。">
+<title>Hermes 指令手冊</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#68738a;--line:#e2e8f0;--accent:#2463eb;--soft:#edf3ff;--green:#087f5b;--shadow:0 12px 36px #18294a0d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}a{color:var(--accent)}.wrap{max-width:1180px;margin:auto;padding:28px 24px 64px}.hero{background:linear-gradient(120deg,#fff,#edf4ff);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.08em;font-size:.8rem}.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin:.3em 0}.hero p{color:var(--muted);max-width:760px;margin:.5em 0 1.2em}.meta{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-size:.84rem;color:var(--muted)}.toolbar{position:sticky;top:0;z-index:5;margin:18px 0;background:#f5f7fbeF;padding:12px 0;backdrop-filter:blur(10px)}.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #cbd5e1;background:#fff;font:inherit;box-shadow:var(--shadow)}.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 3px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer;color:var(--ink);font:inherit}.filter.active{background:var(--accent);border-color:var(--accent);color:white}.notice{border-left:4px solid #f0ad27;background:#fffaf0;padding:12px 15px;border-radius:8px;color:#634b18;font-size:.92rem;margin:16px 0 24px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 12px}.section-head h2{margin:0;font-size:1.3rem}.count{color:var(--muted);font-size:.88rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);min-width:0}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.card h3{font-size:1.03rem;margin:0 0 9px}.code{display:block;overflow:auto;background:#101828;color:#e5edff;border-radius:9px;padding:11px 12px;font: .88rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}.desc{color:var(--muted);font-size:.92rem;margin:11px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:.75rem;color:#43516a;background:#f1f5f9;border-radius:6px;padding:2px 7px}.copy{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 9px;cursor:pointer;font:inherit;font-size:.8rem;white-space:nowrap}.copy:hover{border-color:var(--accent);color:var(--accent)}.source{display:block;margin-top:10px;font-size:.82rem}.empty{padding:28px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}.footer{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}.footer a{margin-right:12px}.hidden{display:none!important}@media(max-width:600px){.wrap{padding:15px 14px 44px}.hero{padding:24px 20px;border-radius:18px}.toolbar{margin:10px 0}.card{padding:14px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">HERMES AGENT · QUICK REFERENCE</div><h1>指令手冊</h1><p>把常用終端機命令、聊天斜線指令與快捷鍵集中在一頁。搜尋關鍵字、複製即可使用；每個項目附官方文件來源。斜線命令與功能可能因版本、介面及平台而異。</p><div class="meta"><span class="pill">繁體中文整理</span><span class="pill">純靜態・無外部依賴</span><span class="pill">資料核對：2026-12-12</span><span class="pill" id="resultCount"></span></div></header>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="搜尋指令、用途或關鍵字… 例如：resume、模型、暫停" aria-label="搜尋指令"><nav class="filters" id="filters" aria-label="指令分類"></nav></div>
+<div class="notice"><strong>安全提醒：</strong><code>/clear</code>、<code>/new</code>、<code>/undo</code>、<code>/exit --delete</code> 可能清除或改變工作階段狀態；<code>/yolo</code> 會略過危險命令確認。執行前先確認效果。CLI、TUI、桌面及訊息平台可用命令不完全相同，請以當前版本的 <code>/help</code> 和官方參考為準。</div>
+<div id="results"></div>
+<footer class="footer"><strong>官方來源</strong><p>本頁為查找入口與繁中摘要，不取代官方文件。新版本可能改名或調整參數；遇到差異請優先以官方文件及本機 <code>hermes --help</code>、<code>/help</code> 為準。</p><a href="https://hermesagent.com/docs/reference/cli-commands" target="_blank" rel="noopener">CLI 命令參考</a><a href="https://hermesagent.com/docs/reference/slash-commands" target="_blank" rel="noopener">斜線命令參考</a><a href="https://hermesagent.com/docs/user-guide/cli" target="_blank" rel="noopener">CLI 使用指南</a><a href="https://hermesagent.com/docs/user-guide/tui" target="_blank" rel="noopener">TUI 使用指南</a></footer>
+</main>
+<script>
+const source={cli:'https://hermesagent.com/docs/reference/cli-commands',slash:'https://hermesagent.com/docs/reference/slash-commands',guide:'https://hermesagent.com/docs/user-guide/cli',config:'https://hermesagent.com/docs/user-guide/configuration',tui:'https://hermesagent.com/docs/user-guide/tui'};
+const commands=[
+['安裝與啟動','hermes','啟動互動式 Hermes 工作階段（預設 CLI）。','CLI','入門','guide'],
+['安裝與啟動','hermes setup --portal','互動式設定入口；官方文件列為使用 Nous Portal 快速完成初始設定的方式。','CLI','設定','guide'],
+['安裝與啟動','hermes --version','顯示版本並離開。','CLI','查詢','cli'],
+['安裝與啟動','hermes --help','查看本機安裝版本的命令和選項。細節依版本而異。','CLI','查詢','cli'],
+['互動與提問','hermes chat -q "Hello"','以單次非互動查詢執行提示。','CLI','單次執行','guide'],
+['互動與提問','hermes chat --query-file prompt.txt','從檔案讀取提示詞；也可用 --query-file - 從 stdin 讀取。','CLI','檔案輸入','guide'],
+['互動與提問','hermes chat --model "anthropic/claude-sonnet-4"','指定模型啟動一次聊天。模型名稱需與已設定供應商相符。','CLI','模型','guide'],
+['互動與提問','hermes chat --provider openrouter','指定供應商啟動聊天；該 provider 必須已設定。','CLI','供應商','guide'],
+['互動與提問','hermes chat --toolsets "web,terminal,skills"','為此次聊天指定工具組。請只啟用需要的工具。','CLI','工具','guide'],
+['互動與提問','hermes chat -s hermes-agent-dev,github-auth','啟動時預載一或多個已安裝技能。','CLI','Skills','guide'],
+['工作階段','hermes --resume <session_id>','依工作階段 ID 恢復先前對話。','CLI','恢復','guide'],
+['工作階段','hermes --resume "my thread"','依標題恢復對話；標題延續線會解析到最新延續工作階段。','CLI','恢復','guide'],
+['工作階段','hermes --continue','恢復此工作目錄最近的工作階段（bare -c）。','CLI','恢復','guide'],
+['工作階段','hermes --resume latest','同 --continue，恢復最近工作階段。','CLI','恢復','guide'],
+['工作階段','hermes --profile <name>','選擇此次呼叫使用的 Hermes profile（亦可用 -p）。','CLI','Profile','cli'],
+['工作階段','hermes -w','在隔離的 Git worktree 啟動互動工作階段。','CLI','Worktree','guide'],
+['工作階段','hermes worktree list','查看 worktree 狀態、年齡、大小與判定。','CLI','Worktree','guide'],
+['工作階段','hermes worktree prune --dry-run','預覽 worktree 清理決策，不實際變更。正式 prune 前建議先 dry-run。','CLI','Worktree','guide'],
+['工作階段','hermes worktree restore <name>','還原先前封存的 worktree。','CLI','Worktree','guide'],
+['設定與維護','hermes model','在終端機管理模型／供應商設定；新增 provider 請離開聊天後使用。','CLI','模型','cli'],
+['設定與維護','hermes gateway status','查看 Gateway 狀態；以本機 hermes --help 確認子命令版本。','CLI','Gateway','cli'],
+['設定與維護','hermes doctor','執行環境診斷；若版本不支援此別名，請依 hermes --help 使用該版診斷命令。','CLI','診斷','cli'],
+['設定與維護','hermes update','更新 Hermes Agent。執行前確認安裝方式與更新影響。','CLI','更新','cli'],
+['安全模式','hermes chat --safe-mode --provider openrouter --model anthropic/claude-sonnet-4 -q "hello"','隔離式單次查詢範例；safe mode 忽略使用者設定，需明確指定模型與 provider。','CLI','安全','guide'],
+['安全模式','hermes plugins list','列出已安裝外掛。','CLI','Plugins','guide'],
+['安全模式','hermes plugins install owner/repository --no-enable','安裝外掛但不啟用；僅安裝可信任來源。','CLI','Plugins','guide'],
+['安全模式','hermes plugins enable <plugin-name>','啟用指定外掛。啟用前先檢查來源與權限。','CLI','Plugins','guide'],
+['斜線指令・求助與資訊','/help','列出可用指令；/help skills 可列技能指令，/help <文字> 可篩選。','Slash','查詢','slash'],
+['斜線指令・求助與資訊','/version','顯示 Hermes 版本、建置與環境資訊。','Slash','查詢','slash'],
+['斜線指令・求助與資訊','/status','查看工作階段資訊與本機摘要。','Slash','狀態','slash'],
+['斜線指令・求助與資訊','/context','查看上下文使用量與分類估算；/context all 顯示更多技能和工具成本。','Slash','狀態','slash'],
+['斜線指令・求助與資訊','/usage','查看 token 用量、成本估算與工作階段時間（依平台／provider）。','Slash','狀態','slash'],
+['斜線指令・求助與資訊','/whoami','查看訊息平台指令權限層級。','Slash','權限','slash'],
+['斜線指令・求助與資訊','/palette','開啟模糊搜尋指令面板（亦可 Ctrl+P）；選取只插入命令，不會自動執行。','Slash','搜尋','slash'],
+['斜線指令・模型與顯示','/model','顯示或切換目前模型；不帶參數可進入選擇器。切換通常只影響工作階段，除非指定持久化選項。','Slash','模型','slash'],
+['斜線指令・模型與顯示','/reasoning high','設定推理強度；可用層級依模型和版本而異。','Slash','模型','slash'],
+['斜線指令・模型與顯示','/personality none','清除人格覆蓋，回到預設行為。','Slash','顯示','slash'],
+['斜線指令・模型與顯示','/verbose','循環切換工具進度顯示詳細度。','Slash','顯示','slash'],
+['斜線指令・模型與顯示','/skin','顯示或切換 CLI 外觀主題。','Slash','顯示','slash'],
+['斜線指令・工作階段','/new [name]','開啟新工作階段；會切換 session ID 與對話歷史，執行前確認是否需要保留當前內容。','Slash','工作階段','slash'],
+['斜線指令・工作階段','/resume','列出／恢復先前工作階段；支援名稱、ID 或序號的方式依介面而異。','Slash','工作階段','slash'],
+['斜線指令・工作階段','/title My Session','設定目前工作階段標題。','Slash','工作階段','slash'],
+['斜線指令・工作階段','/save md notes.md redact','匯出 Markdown 對話並先遮蔽憑證；檔案儲存位置依介面而異。','Slash','匯出','slash'],
+['斜線指令・工作階段','/compress','手動壓縮上下文並保留摘要；執行前確認需要保留的近期內容。','Slash','上下文','slash'],
+['斜線指令・工作階段','/rewind','回看並回退／分支到先前提示；訊息不一定立即刪除，依選擇操作。','Slash','復原','slash'],
+['斜線指令・工作階段','/undo','移除最近一組 user/assistant 對話。','Slash','復原','slash'],
+['斜線指令・執行控制','/stop','中止目前執行中的回合及該工作階段背景工作。','Slash','停止','slash'],
+['斜線指令・執行控制','/queue <prompt>','將提示排入下一回合，不中斷目前回應；/queue 可查看佇列。','Slash','佇列','slash'],
+['斜線指令・執行控制','/steer <prompt>','在目前工具呼叫後注入方向提示，不另起新回合。','Slash','控制','slash'],
+['斜線指令・執行控制','/bg <prompt>','在獨立背景工作階段執行提示。','Slash','背景','slash'],
+['斜線指令・執行控制','/btw <question>','針對當前對話提問，不中斷正在執行的回合。','Slash','旁問','slash'],
+['斜線指令・執行控制','/goal <text>','設定跨回合持續目標；有預設回合上限。先理解其自動續跑行為。','Slash','自動化','slash'],
+['斜線指令・執行控制','/loop 10m <prompt> --times 3','按間隔重複提示；明確設定次數可避免無限執行。','Slash','自動化','slash'],
+['斜線指令・執行控制','/pause','暫停新的 cron、kanban 與 gateway 工作；/pause off 解除暫停。','Slash','暫停','slash'],
+['斜線指令・工具與技能','/tools','列出可用工具；亦可管理當前工作階段工具。','Slash','工具','slash'],
+['斜線指令・工具與技能','/toolsets','列出可用工具組。','Slash','工具','slash'],
+['斜線指令・工具與技能','/skills browse','瀏覽技能來源；可用子命令依版本而異。','Slash','Skills','slash'],
+['斜線指令・工具與技能','/skill <name>','載入指定技能（當名稱與內建指令衝突時可使用）。','Slash','Skills','slash'],
+['斜線指令・工具與技能','/cron','管理排程任務（列出、新增、編輯、暫停、恢復、執行或移除）。','Slash','排程','slash'],
+['斜線指令・工具與技能','/plugins','查看已安裝外掛及其狀態。','Slash','Plugins','slash'],
+['斜線指令・安全與除錯','/yolo','略過危險命令確認。高風險開關；除非完全理解，不建議啟用。','Slash','高風險','slash'],
+['斜線指令・安全與除錯','/approvals','查看或設定危險命令核准模式。','Slash','安全','slash'],
+['斜線指令・安全與除錯','/rollback','列出或還原檔案系統檢查點；先查看目標再還原。','Slash','復原','slash'],
+['斜線指令・安全與除錯','/diff','查看工作目錄 Git 變更。','Slash','Git','slash'],
+['斜線指令・安全與除錯','/debug local','在本機顯示診斷報告，不上傳。上傳型子命令需先理解隱私範圍。','Slash','診斷','slash'],
+['斜線指令・離開','/quit','離開 CLI；亦可用 /exit。','Slash','離開','slash'],
+['快捷鍵','Enter','送出訊息。','快捷鍵','輸入','guide'],
+['快捷鍵','Ctrl+J','在輸入框插入換行。','快捷鍵','輸入','guide'],
+['快捷鍵','Ctrl+C','有草稿時清除草稿；空輸入時中斷代理。','快捷鍵','控制','guide'],
+['快捷鍵','Ctrl+D','在空輸入時離開 CLI。','快捷鍵','離開','guide'],
+['快捷鍵','Tab','接受自動補全或斜線指令建議。','快捷鍵','輸入','guide'],
+['快捷鍵','Ctrl+P','開啟模糊指令選單。','快捷鍵','搜尋','guide'],
+['快捷鍵','Ctrl+G','在外部編輯器開啟目前輸入草稿。','快捷鍵','編輯','guide'],
+['快捷鍵','Ctrl+S','暫存目前草稿；再次按下可恢復。','快捷鍵','編輯','guide'],
+['自訂快速命令','~/.hermes/config.yaml','在 quick_commands 區段定義 exec 或 alias 命令，之後可透過 /命令名稱呼叫。請勿直接複製範例後未檢查即執行。','設定','快速命令','config'],
+['自訂快速命令','quick_commands:\n  status:\n    type: exec\n    command: systemctl status hermes-agent','官方設定範例（Linux systemd）；其他作業系統須改成適用的命令。','設定','範例','config']
+];
+const categories=['全部',...new Set(commands.map(x=>x[0]))];let active='全部';const filterBox=document.querySelector('#filters'),resultBox=document.querySelector('#results'),search=document.querySelector('#search');
+function render(){filterBox.innerHTML=categories.map(c=>`<button class="filter ${active===c?'active':''}" type="button" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');const q=search.value.trim().toLocaleLowerCase();const items=commands.filter(x=>(active==='全部'||x[0]===active)&&(!q||x.join(' ').toLocaleLowerCase().includes(q)));document.querySelector('#resultCount').textContent=`${items.length} 項指令`;const groups=[...new Set(items.map(x=>x[0]))];resultBox.innerHTML=groups.length?groups.map(g=>`<section><div class="section-head"><h2>${escapeHtml(g)}</h2><span class="count">${items.filter(x=>x[0]===g).length} 項</span></div><div class="grid">${items.filter(x=>x[0]===g).map(x=>`<article class="card"><div class="card-top"><h3>${escapeHtml(x[1])}</h3><button class="copy" type="button" data-copy="${escapeHtml(x[1])}">複製</button></div><code class="code">${escapeHtml(x[1])}</code><p class="desc">${escapeHtml(x[2])}</p><div class="tags"><span class="tag">${escapeHtml(x[3])}</span><span class="tag">${escapeHtml(x[4])}</span></div><a class="source" href="${source[x[5]]}" target="_blank" rel="noopener">查看官方來源 ↗</a></article>`).join('')}</div></section>`).join(''):'<div class="empty">沒有找到符合的指令，試試其他關鍵字。</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+filterBox.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){active=b.dataset.cat;render()}});search.addEventListener('input',render);resultBox.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已複製';setTimeout(()=>b.textContent='複製',1200)}catch{b.textContent='請手動複製';setTimeout(()=>b.textContent='複製',1500)}});render();
+</script></body></html>
