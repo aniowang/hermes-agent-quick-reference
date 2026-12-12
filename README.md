@@ -1,29 +1,47 @@
-# Hermes 指令手冊（繁體中文）
+# Hermes Agent 指令手冊（繁體中文）
 
-純靜態、無外部依賴的 Hermes Agent 指令查找頁。入口為 `index.html`，可直接在瀏覽器開啟或作為靜態網站部署。
+**線上版：** <https://hermes-agent-quick-reference-git.pages.dev/>
 
-## 本機預覽
+**GitHub：** <https://github.com/aniowang/hermes-agent-quick-reference>
 
-在此資料夾執行：
+將常用 Hermes Agent 終端機命令、聊天斜線指令與快捷鍵整理成可搜尋的繁體中文速查頁，附官方文件來源。
+
+## 功能
+
+- 搜尋指令、按類別篩選，並一鍵複製內容。
+- 純靜態網站，無外部執行期依賴。
+- 指令與說明以官方文件為參考；不同 Hermes 版本、介面及訊息平台的功能可能不同。
+
+## 本機建置與預覽
+
+需要 Node.js。無需安裝 npm 套件：
 
 ```bash
-npx serve .
+npm run build
+npx serve dist
 ```
 
-或以任一靜態檔案伺服器提供目錄內容。網站只需 `index.html`，不需要 npm install 或建置流程。
+建置結果位於 `dist/`。也可以直接在瀏覽器開啟 `index.html` 預覽原始頁面。
 
-## 內容與來源
+## 部署
 
-- `index.html` 內建指令資料與繁體中文說明。
-- 官方參考：
-  - https://hermesagent.com/docs/reference/cli-commands
-  - https://hermesagent.com/docs/reference/slash-commands
-  - https://hermesagent.com/docs/user-guide/cli
-  - https://hermesagent.com/docs/user-guide/tui
-  - https://hermesagent.com/docs/user-guide/configuration
-- 官方指令會隨版本演進；網站標示的查核日期與官方連結應一併更新。
-- CLI、TUI、Desktop 與不同訊息平台可用功能存在差異；使用時以本機 `hermes --help`、聊天中的 `/help` 與官方文件為準。
+網站已透過 Cloudflare Pages 的 Git 整合部署：
 
-## 部署狀態
+- Production branch：`main`
+- Build command：`npm run build`
+- Build output directory：`dist`
+- 推送更新至 GitHub `main` 後，Cloudflare Pages 會自動建置並部署。
 
-目前僅為本機靜態專案，尚未建立 GitHub repository、推送或部署 Cloudflare。此類外部操作需在本機驗證及內容審閱後另行確認。
+線上網址：<https://hermes-agent-quick-reference-git.pages.dev/>
+
+## 內容與官方來源
+
+指令資料與繁體中文說明位於 `index.html`。官方文件：
+
+- <https://hermesagent.com/docs/reference/cli-commands>
+- <https://hermesagent.com/docs/reference/slash-commands>
+- <https://hermesagent.com/docs/user-guide/cli>
+- <https://hermesagent.com/docs/user-guide/tui>
+- <https://hermesagent.com/docs/user-guide/configuration>
+
+官方指令會隨版本演進；使用時請以本機 `hermes --help`、聊天中的 `/help` 及最新官方文件為準。
